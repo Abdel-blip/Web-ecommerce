@@ -1,0 +1,36 @@
+<div class="catalog-container">
+  <h1 class="section-title">PRODUCTS</h1>
+
+  <div class="category-filter">
+    <a (click)="setCategory('all')" [class.active]="selectedCategory === 'all'">All</a>
+    <a (click)="setCategory('Smartphone')" [class.active]="selectedCategory === 'Smartphone'">Smartphone</a>
+    <a (click)="setCategory('tablette')" [class.active]="selectedCategory === 'tablette'">Tablette</a>
+    <a (click)="setCategory('Pc')" [class.active]="selectedCategory === 'Pc'">PC</a>
+    <a (click)="setCategory('Tv')" [class.active]="selectedCategory === 'Tv'">TV</a>
+    <a (click)="setCategory('Accessoire')" [class.active]="selectedCategory === 'Accessoire'">Accessoire</a>
+  </div>
+
+  <div class="products-grid">
+    <div 
+      *ngFor="let product of availableproducts | categoryFilter:selectedCategory" 
+      class="product-card"
+    >
+      <div class="product-image-wrapper">
+        <img [src]="product.productImage" [alt]="product.productTitle" class="product-image">
+        <div class="price-badge">$ {{ product.prouctPrice | number:'1.2-2' }}</div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">{{ product.productTitle }}</h3>
+        <p class="product-category">{{ product.category }}</p>
+        <div class="product-quantity" [ngClass]="{ 'qty-high': product.quantity > 10, 'qty-low': product.quantity <= 10 }">
+          Quantity: {{ product.quantity }}
+        </div>
+        <button (click)="goToDetails(product.ProductId)" class="details-btn">Product Details</button>
+      </div>
+    </div>
+  </div>
+
+  <p *ngIf="availableproducts.length === 0" class="no-products">
+    No products available at the moment.
+  </p>
+</div>

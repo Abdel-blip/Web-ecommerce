@@ -1,0 +1,18 @@
+<div *ngIf="Product" class="product-container">
+
+  <div class="product-image">
+    <img [src]="Product.productImage" alt="{{ Product.productTitle }}">
+  </div>
+
+  <div class="product-info">
+    <h2>Détails du produit</h2>
+
+    <p><strong>Nom :</strong> {{ Product.productTitle }}</p>
+    <p><strong>Prix :</strong> {{ Product.prouctPrice | currency: 'MAD' }}</p>
+    <p><strong>Quantité :</strong> {{ Product.quantity }}</p>
+    <p class="details"><strong>Description :</strong> {{ Product.details }}</p>
+
+    <button (click)="addToCart()">Add to Cart</button>
+  </div>
+
+</div>

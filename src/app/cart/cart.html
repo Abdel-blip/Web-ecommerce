@@ -1,0 +1,42 @@
+<h1>Mon panier:</h1>
+
+<div class="cart-error" *ngIf="errorMessage">
+  {{ errorMessage }}
+</div>
+
+<ul class="cart" *ngIf="cartItems.length > 0">
+  <li class="cart-item" *ngFor="let item of cartItems">
+    <div class="product">
+      <div class="product-details">
+        <img [src]="getImageUrl(item)" [alt]="item.Item.productTitle" />
+        <div class="product-info">
+          <div class="name">{{ item.Item.productTitle }}</div>
+          <div class="description">{{ item.Item.details }}</div>
+          <div class="category">Par Type: {{ item.Item.category }}</div>
+        </div>
+      </div>
+
+      <div class="price-controls">
+        <div class="price">{{ item.Item.prouctPrice * item.QuantiteToBuy }} DH</div>
+        <div class="unit-price">({{ item.Item.prouctPrice }} DH × {{ item.QuantiteToBuy }})</div>
+        <div class="stock-info">Stock restant : {{ item.Item.quantity - item.QuantiteToBuy }}</div>
+
+        <div class="quantity-controls">
+          <button (click)="decrease(item)">-</button>
+          <span>{{ item.QuantiteToBuy }}</span>
+          <button (click)="increase(item)" [disabled]="item.QuantiteToBuy >= item.Item.quantity">+</button>
+        </div>
+
+        <button class="remove-btn" (click)="removeFromCart(item)">Remove</button>
+      </div>
+    </div>
+  </li>
+</ul>
+
+<div class="cart-summary" *ngIf="cartItems.length > 0">
+  <div class="total-price">
+    <strong>Total: {{ getTotalPrice() }} DH</strong>
+  </div>
+</div>
+
+<button class="proceed">Proceed to Payment</button>

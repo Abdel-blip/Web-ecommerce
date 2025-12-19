@@ -1,0 +1,48 @@
+<div class="app-container">
+
+  <nav class="top-nav">
+    <div class="nav-left">
+      <a routerLink="/" class="nav-link">PRODUCTS</a>
+    </div>
+    <div class="nav-right">
+      <a routerLink="/cart" class="nav-link">MY CART</a>
+
+      <div class="user-dropdown-wrapper" *ngIf="(user$ | async) && hasValidToken()">
+        <button class="nav-link user-button" (click)="toggleUserDropdown()" type="button">
+          USER
+        </button>
+        <div class="user-dropdown" *ngIf="showUserDropdown" (click)="$event.stopPropagation()">
+          <div class="dropdown-header">
+            <div class="user-info" *ngIf="user$ | async as user">
+              <div class="user-name">{{ getUserFullName(user) }}</div>
+              <div class="user-email">{{ user.email }}</div>
+            </div>
+          </div>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-signout-btn" (click)="signOut()" type="button">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <a routerLink="/sign-in" class="nav-link" *ngIf="!(user$ | async) || !hasValidToken()">SIGN IN</a>
+
+      <div class="cart-info">
+        <span class="total-label">TOTAL: {{ getCartTotal() | number:'1.2-2' }} DH</span>
+        <div class="cart-icon-wrapper">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-badge" *ngIf="getCartCount() > 0">{{ getCartCount() }}</span>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+
+<div class="dropdown-overlay" *ngIf="showUserDropdown" (click)="closeUserDropdown()"></div>

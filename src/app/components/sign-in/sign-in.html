@@ -1,0 +1,117 @@
+<div class="sign-in-wrapper">
+  <div class="sign-in-card">
+    <div class="card-header">
+      <h2>Sign In</h2>
+      <p class="subtitle">Enter your credentials to access your account</p>
+    </div>
+    
+    <form (ngSubmit)="onSubmit()" #signInForm="ngForm" class="sign-in-form">
+      <div class="form-group">
+        <label for="email">
+          <span class="label-text">Email Address</span>
+        </label>
+        <div class="input-wrapper">
+          <span class="input-icon">✉️</span>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="credentials.email"
+            (input)="clearError()"
+            required
+            placeholder="you@example.com"
+            class="form-control"
+            [class.error]="errorMessage && !credentials.email"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">
+          <span class="label-text">Password</span>
+        </label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            [(ngModel)]="credentials.password"
+            (input)="onPasswordInput()"
+            required
+            placeholder="Enter your password"
+            class="form-control"
+            [class.error]="errorMessage && !credentials.password"
+          />
+        </div>
+        <div class="password-validation" *ngIf="showPasswordValidation">
+          <div class="password-validation-item" [class.valid]="passwordValidation.minLength" [class.invalid]="!passwordValidation.minLength">
+            <span class="validation-icon">{{ passwordValidation.minLength ? '✓' : '✗' }}</span>
+            <span>Minimum 8 characters</span>
+          </div>
+          <div class="password-validation-item" [class.valid]="passwordValidation.maxLength" [class.invalid]="!passwordValidation.maxLength">
+            <span class="validation-icon">{{ passwordValidation.maxLength ? '✓' : '✗' }}</span>
+            <span>Maximum 16 characters</span>
+          </div>
+          <div class="password-validation-item" [class.valid]="passwordValidation.hasUppercase" [class.invalid]="!passwordValidation.hasUppercase">
+            <span class="validation-icon">{{ passwordValidation.hasUppercase ? '✓' : '✗' }}</span>
+            <span>At least one uppercase letter (A-Z)</span>
+          </div>
+          <div class="password-validation-item" [class.valid]="passwordValidation.hasLowercase" [class.invalid]="!passwordValidation.hasLowercase">
+            <span class="validation-icon">{{ passwordValidation.hasLowercase ? '✓' : '✗' }}</span>
+            <span>At least one lowercase letter (a-z)</span>
+          </div>
+          <div class="password-validation-item" [class.valid]="passwordValidation.hasNumber" [class.invalid]="!passwordValidation.hasNumber">
+            <span class="validation-icon">{{ passwordValidation.hasNumber ? '✓' : '✗' }}</span>
+            <span>At least one number (0-9)</span>
+          </div>
+          <div class="password-validation-item" [class.valid]="passwordValidation.hasSpecialChar" [class.invalid]="!passwordValidation.hasSpecialChar">
+            <span class="validation-icon">{{ passwordValidation.hasSpecialChar ? '✓' : '✗' }}</span>
+            <span>At least one special character (@$!%*?&)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="protocol-group" [class.has-error]="showProtocolError">
+        <label class="protocol-checkbox">
+          <input
+            type="checkbox"
+            name="acceptProtocol"
+            [(ngModel)]="acceptProtocol"
+            (change)="onProtocolChange()"
+            required
+            class="checkbox-input"
+            [class.error]="showProtocolError"
+          />
+          <span class="checkbox-label">
+            I accept the <a href="#" class="protocol-link" (click)="$event.preventDefault(); showProtocol()">Terms of Service</a> and 
+            <a href="#" class="protocol-link" (click)="$event.preventDefault(); showProtocol()">Privacy Policy</a>
+          </span>
+        </label>
+        <div class="protocol-error" *ngIf="showProtocolError">
+          <span class="error-icon">⚠️</span>
+          <span>You must accept the Terms of Service and Privacy Policy to continue</span>
+        </div>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage && !showProtocolError">
+        <span class="error-icon">⚠️</span>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <button
+        type="submit"
+        class="submit-btn"
+        [disabled]="!canSubmit()"
+        [class.loading]="isLoading"
+      >
+        <span *ngIf="!isLoading" class="btn-text">Sign In</span>
+        <span *ngIf="isLoading" class="btn-loading">
+          <span class="spinner"></span>
+          <span>Signing in...</span>
+        </span>
+      </button>
+    </form>
+  </div>
+</div>
+
